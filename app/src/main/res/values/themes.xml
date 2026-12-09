@@ -1,9 +1,12 @@
 <resources>
     <!-- Tema claro y sin ActionBar: las historias piden fondo blanco y toolbars propias. -->
-    <style name="Theme.DogApp" parent="Theme.Material3.Light.NoActionBar">
+    <style name="Base.Theme.DogApp" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/purple</item>
         <item name="android:statusBarColor">@color/purple</item>
     </style>
+
+    <!-- En Android 12+ (values-v31) este tema agrega el fondo del splash del sistema. -->
+    <style name="Theme.DogApp" parent="Base.Theme.DogApp" />
 
     <!-- Campos de las ventanas Nueva Cita y Editar Cita: contorno morado al enfocar. -->
     <style name="Widget.DogApp.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">

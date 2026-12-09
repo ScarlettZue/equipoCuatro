@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ícono del splash del sistema (Android 12+). El sistema recorta el ícono en un círculo,
+     así que la huella lleva margen para que no se corten los dedos. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/ic_splash_paw"
+    android:inset="25%" />

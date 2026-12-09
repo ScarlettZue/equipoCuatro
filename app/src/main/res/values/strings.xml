@@ -10,7 +10,7 @@
 
     <!-- HU 0.1 Ventana Splash -->
     <string name="splash_title">DogApp</string>
-    <string name="splash_icon_description">Huella de perro animada</string>
+    <string name="splash_icon_description">Perro caminando animado</string>
 
     <!-- HU 1.0 Ventana Login -->
     <string name="login_dog_description">Cabeza de un perro</string>

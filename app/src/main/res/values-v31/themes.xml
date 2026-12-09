@@ -1,8 +1,8 @@
 <resources>
     <!-- Android 12+ muestra su propio splash antes que el de la app. Se le da el mismo
-         fondo e ícono de la HU 0.1 para que no se vean dos pantallas distintas. -->
+         fondo de la HU 0.1 y ningún ícono, para que no se vean dos pantallas distintas. -->
     <style name="Theme.DogApp" parent="Base.Theme.DogApp">
         <item name="android:windowSplashScreenBackground">@color/splash_background</item>
-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_system</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@android:color/transparent</item>
     </style>
 </resources>

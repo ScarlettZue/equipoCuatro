@@ -7,7 +7,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
-import android.view.animation.AnimationUtils
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -41,7 +40,6 @@ class SplashFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         // Al girar el celular se conserva lo que ya se había esperado.
         tiempoRestante = savedInstanceState?.getLong(KEY_TIEMPO_RESTANTE) ?: DURACION_SPLASH
-        animarIcono()
         esperarYNavegar()
     }
 
@@ -60,11 +58,6 @@ class SplashFragment : Fragment() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putLong(KEY_TIEMPO_RESTANTE, tiempoRestante)
-    }
-
-    private fun animarIcono() {
-        val animacion = AnimationUtils.loadAnimation(requireContext(), R.anim.splash_paw)
-        binding.ivPaw.startAnimation(animacion)
     }
 
     private fun esperarYNavegar() {

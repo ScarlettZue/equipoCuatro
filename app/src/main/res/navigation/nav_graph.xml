@@ -3,7 +3,20 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/loginFragment">
+    app:startDestination="@id/splashFragment">
+
+    <!-- HU 0.1 Ventana Splash: es lo primero que se ve al abrir la app. -->
+    <fragment
+        android:id="@+id/splashFragment"
+        android:name="com.univalle.dogapp.view.fragment.SplashFragment"
+        tools:layout="@layout/fragment_splash">
+        <!-- Saca el splash de la pila: atrás desde el login lleva al escritorio (HU 0.1, criterio 5). -->
+        <action
+            android:id="@+id/action_splashFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
 
     <!-- HU 1.0 Ventana Login -->
     <fragment

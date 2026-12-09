@@ -1,10 +1,12 @@
 package com.univalle.dogapp.view.fragment
 
+import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowManager
 import android.view.animation.AnimationUtils
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -87,6 +89,19 @@ class SplashFragment : Fragment() {
     private fun mostrarBarrasSistema(mostrar: Boolean) {
         val window = requireActivity().window
         val controller = WindowCompat.getInsetsController(window, window.decorView)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            // Sin barras, Android deja en negro la franja de la cámara frontal. Mientras dura
+            // el splash, el fondo azul también la cubre.
+            window.attributes = window.attributes.apply {
+                layoutInDisplayCutoutMode = if (mostrar) {
+                    WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT
+                } else {
+                    WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+                }
+            }
+        }
+        // El contenido ocupa también el espacio de las barras ocultas, para que no quede una franja vacía.
+        WindowCompat.setDecorFitsSystemWindows(window, mostrar)
         if (mostrar) {
             controller.show(WindowInsetsCompat.Type.systemBars())
         } else {

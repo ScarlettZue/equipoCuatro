@@ -1,17 +1,16 @@
 package com.univalle.dogapp.viewmodel
 
-import android.app.Application
-import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.univalle.dogapp.model.Appointment
 import com.univalle.dogapp.repository.AppointmentRepository
 import kotlinx.coroutines.launch
 
-class AppointmentViewModel(application: Application) : AndroidViewModel(application) {
-    val context = getApplication<Application>()
-    private val appointmentRepository = AppointmentRepository(context)
+class AppointmentViewModel @JvmOverloads constructor(
+    private val appointmentRepository: AppointmentRepository = AppointmentRepository()
+) : ViewModel() {
 
     // Lista de citas del Home
     private val _listAppointments = MutableLiveData<MutableList<Appointment>>()
@@ -30,7 +29,7 @@ class AppointmentViewModel(application: Application) : AndroidViewModel(applicat
     val progressState: LiveData<Boolean> = _progressState
 
     /**
-     * Guarda la cita (el repositorio le pone la imagen de la raza).
+     * Guarda la cita (el repositorio le pone la imagen de la raza y asigna el turno).
      * onFinished avisa cuando terminó, para navegar al Home solo entonces.
      */
     fun saveAppointment(appointment: Appointment, onFinished: (Boolean) -> Unit = {}) {

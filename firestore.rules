@@ -1,0 +1,75 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+// Collection: appointments
+// Document ID: string representation of appointment.id (e.g. "1", "2")
+// Fields:
+//   - id: int (required, > 0, immutable on update)
+//   - dogName: string (required, 1..15 chars)
+//   - breed: string (required, 1..50 chars)
+//   - ownerName: string (required, 1..30 chars)
+//   - phone: string (required, 1..10 chars)
+//   - symptom: string (required, 1..50 chars)
+//   - photoUrl: string (required, 0..500 chars)
+//
+// Collection: counters
+// Document ID: appointments
+// Fields:
+//   - lastId: int (required, > 0, increments by +1)
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isValidAppointment(data) {
+      return data.keys().hasAll(['id', 'dogName', 'breed', 'ownerName', 'phone', 'symptom', 'photoUrl'])
+        && data.keys().hasOnly(['id', 'dogName', 'breed', 'ownerName', 'phone', 'symptom', 'photoUrl'])
+        && data.id is int && data.id > 0
+        && data.dogName is string && data.dogName.size() >= 1 && data.dogName.size() <= 15
+        && data.breed is string && data.breed.size() >= 1 && data.breed.size() <= 50
+        && data.ownerName is string && data.ownerName.size() >= 1 && data.ownerName.size() <= 30
+        && data.phone is string && data.phone.size() >= 1 && data.phone.size() <= 10
+        && data.symptom is string && data.symptom.size() >= 1 && data.symptom.size() <= 50
+        && data.photoUrl is string && data.photoUrl.size() <= 500;
+    }
+
+    function isValidCounter(data) {
+      return data.keys().hasOnly(['lastId'])
+        && data.lastId is int
+        && data.lastId > 0;
+    }
+
+    match /appointments/{appointmentId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated()
+        && isValidAppointment(request.resource.data)
+        && appointmentId == string(request.resource.data.id);
+      allow update: if isAuthenticated()
+        && isValidAppointment(request.resource.data)
+        && request.resource.data.id == resource.data.id
+        && appointmentId == string(request.resource.data.id);
+      allow delete: if isAuthenticated();
+    }
+
+    match /counters/appointments {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated()
+        && isValidCounter(request.resource.data)
+        && request.resource.data.lastId == 1;
+      allow update: if isAuthenticated()
+        && isValidCounter(request.resource.data)
+        && request.resource.data.lastId == resource.data.lastId + 1;
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

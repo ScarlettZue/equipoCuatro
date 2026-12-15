@@ -8,14 +8,17 @@ import com.univalle.dogapp.utils.Constants.DOC_APPOINTMENTS_COUNTER
 import com.univalle.dogapp.utils.Constants.FIELD_ID
 import com.univalle.dogapp.utils.Constants.FIELD_LAST_ID
 import com.univalle.dogapp.webservice.ApiService
-import com.univalle.dogapp.webservice.RetrofitClient
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
+import javax.inject.Inject
+import javax.inject.Singleton
 
-class AppointmentRepository(
-    private val firestore: FirebaseFirestore = FirebaseFirestore.getInstance(),
-    private val apiService: ApiService = RetrofitClient.apiService
+/** Hilt entrega FirebaseFirestore y ApiService desde di/AppModule. */
+@Singleton
+class AppointmentRepository @Inject constructor(
+    private val firestore: FirebaseFirestore,
+    private val apiService: ApiService
 ) {
 
     // ------------------------------------------------------------ Cloud Firestore

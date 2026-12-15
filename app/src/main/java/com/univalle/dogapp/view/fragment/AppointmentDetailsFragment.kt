@@ -15,8 +15,10 @@ import com.univalle.dogapp.model.Appointment
 import com.univalle.dogapp.utils.Constants.ARG_APPOINTMENT
 import com.univalle.dogapp.utils.Constants.ARG_APPOINTMENT_ID
 import com.univalle.dogapp.viewmodel.AppointmentViewModel
+import dagger.hilt.android.AndroidEntryPoint
 
 /** HU 4.0 Ventana Detalle de la Cita. */
+@AndroidEntryPoint
 class AppointmentDetailsFragment : Fragment() {
 
     private var _binding: FragmentAppointmentDetailsBinding? = null

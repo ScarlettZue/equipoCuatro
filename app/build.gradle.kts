@@ -3,6 +3,8 @@ plugins {
     id("org.jetbrains.kotlin.android")
     id("com.google.devtools.ksp")
     id("com.google.gms.google-services")
+    id("kotlin-kapt")
+    id("com.google.dagger.hilt.android")
 }
 
 android {
@@ -39,6 +41,17 @@ android {
     buildFeatures {
         dataBinding = true
     }
+
+    // Las pruebas unitarias corren en la JVM: si algo llama a una clase de Android,
+    // devuelve un valor por defecto en vez de fallar.
+    testOptions {
+        unitTests.isReturnDefaultValues = true
+    }
+}
+
+// Recomendado por Hilt: kapt corrige los tipos que aún no existen al generar el código.
+kapt {
+    correctErrorTypes = true
 }
 
 dependencies {
@@ -74,6 +87,10 @@ dependencies {
     implementation("androidx.activity:activity-ktx:1.8.0")
     implementation("androidx.fragment:fragment-ktx:1.6.2")
 
+    // Dagger Hilt (inyección de dependencias)
+    implementation("com.google.dagger:hilt-android:2.48.1")
+    kapt("com.google.dagger:hilt-compiler:2.48.1")
+
     // Retrofit (consumo de la API de razas e imágenes)
     implementation("com.squareup.retrofit2:retrofit:$retrofitVersion")
     implementation("com.squareup.retrofit2:converter-gson:$retrofitVersion")
@@ -81,13 +98,15 @@ dependencies {
     // Glide (carga de imágenes desde URL)
     implementation("com.github.bumptech.glide:glide:4.16.0")
 
-    // Biometric (login con huella)
-    implementation("androidx.biometric:biometric:1.1.0")
-
-    // Lottie (animación de la huella)
+    // Lottie (animación del splash)
     implementation("com.airbnb.android:lottie:6.1.0")
 
+    // Pruebas unitarias de los ViewModels (JUnit + Mockito)
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.mockito:mockito-core:5.7.0")
+    testImplementation("org.mockito.kotlin:mockito-kotlin:5.1.0")
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.6.4")
+    testImplementation("androidx.arch.core:core-testing:2.2.0")
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
 }

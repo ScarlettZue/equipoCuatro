@@ -17,8 +17,10 @@ import com.univalle.dogapp.databinding.FragmentAddAppointmentBinding
 import com.univalle.dogapp.model.Appointment
 import com.univalle.dogapp.utils.InputFilters
 import com.univalle.dogapp.viewmodel.AppointmentViewModel
+import dagger.hilt.android.AndroidEntryPoint
 
 /** HU 3.0 Ventana Nueva Cita. */
+@AndroidEntryPoint
 class AddAppointmentFragment : Fragment() {
 
     private var _binding: FragmentAddAppointmentBinding? = null

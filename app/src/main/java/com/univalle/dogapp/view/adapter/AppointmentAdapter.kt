@@ -4,23 +4,17 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.univalle.dogapp.databinding.ItemAppointmentBinding
+import com.univalle.dogapp.model.Appointment
 import com.univalle.dogapp.view.viewholder.AppointmentViewHolder
 
-// Usamos una data class temporal interna o la entidad Appointment cuando esté lista
-data class AppointmentItem(
-    val id: Int,
-    val dogName: String,
-    val symptom: String,
-    val photoUrl: String?
-)
-
+/** Lista de citas del Home (HU 2.0). Usa directamente el modelo Appointment de Firestore. */
 class AppointmentAdapter(
     private val onItemClick: (appointmentId: Int) -> Unit
 ) : RecyclerView.Adapter<AppointmentViewHolder>() {
 
-    private var appointments: List<AppointmentItem> = emptyList()
+    private var appointments: List<Appointment> = emptyList()
 
-    fun updateList(newList: List<AppointmentItem>) {
+    fun updateList(newList: List<Appointment>) {
         this.appointments = newList
         notifyDataSetChanged()
     }
@@ -35,8 +29,7 @@ class AppointmentAdapter(
     }
 
     override fun onBindViewHolder(holder: AppointmentViewHolder, position: Int) {
-        val item = appointments[position]
-        holder.bind(item.id, item.dogName, item.symptom, item.photoUrl)
+        holder.bind(appointments[position])
     }
 
     override fun getItemCount(): Int = appointments.size

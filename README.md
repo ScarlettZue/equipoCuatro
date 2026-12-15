@@ -1,6 +1,6 @@
 # DogApp - equipoCuatro
 
-Agenda de citas para mascotas. Miniproyecto 1 de Desarrollo de Aplicaciones para Dispositivos Móviles (Universidad del Valle, 2026-2).
+Agenda de citas para mascotas. Miniproyecto 2 de Desarrollo de Aplicaciones para Dispositivos Móviles (Universidad del Valle, 2026-2).
 
 ## Requisitos para abrir el proyecto
 
@@ -9,19 +9,32 @@ Agenda de citas para mascotas. Miniproyecto 1 de Desarrollo de Aplicaciones para
 
 ## Arquitectura
 
-MVVM con Repository. Todo el código está en `app/src/main/java/com/univalle/dogapp`:
+MVVM con Repository e inyección de dependencias con Dagger Hilt. Todo el código está en `app/src/main/java/com/univalle/dogapp`:
 
 | Paquete | Contenido |
 |---|---|
 | `view` | `MainActivity` (contenedor del Navigation), `fragment`, `adapter` y `viewholder` |
 | `viewmodel` | ViewModels con LiveData |
 | `repository` | Puente entre los ViewModels y las fuentes de datos |
-| `model` | Data class y entidades de Room |
-| `data` | DAO y base de datos de Room |
+| `model` | Data class de las citas (Firestore) y respuestas de la API |
+| `di` | Módulo de Hilt que provee FirebaseAuth, FirebaseFirestore, Retrofit y ApiService |
 | `webservice` | Servicio de Retrofit para la API de Dog CEO |
 | `utils` | Constantes |
 
 Regla del equipo: ningún fragment o activity consulta la base de datos ni la API directamente; siempre se pasa por ViewModel y Repository.
+
+Con Hilt, `MainActivity` y los fragments llevan `@AndroidEntryPoint`, los ViewModels `@HiltViewModel` y los repositorios reciben sus dependencias con `@Inject constructor`. La clase `DogAppApplication` (`@HiltAndroidApp`) está registrada en el manifest.
+
+## Login y Registro (HU 1.0)
+
+`AuthViewModel` usa Firebase Authentication con correo y contraseña:
+
+| Necesito | Llamar | Observar |
+|---|---|---|
+| Iniciar sesión | `login(email, password) { ok -> ... }` | `progressState` |
+| Registrar un usuario | `register(email, password) { ok -> ... }` | `progressState` |
+
+Firebase exige contraseñas de al menos 6 caracteres; como el campo Password admite máximo 6 números, para registrarse hay que escribir exactamente 6 dígitos (por ejemplo `123456`).
 
 ## Capa de datos de las citas
 
@@ -41,10 +54,17 @@ private val appointmentViewModel: AppointmentViewModel by viewModels()
 | Lista de razas para el campo Raza | `getBreeds()` | `listBreeds` |
 | Saber si hay una operación en curso (loading) | | `progressState` |
 
-- La cita es la entidad `Appointment` (`id`, `dogName`, `breed`, `ownerName`, `phone`, `symptom`, `photoUrl`). El `id` es autogenerado y es el turno.
+- Las citas se guardan en Cloud Firestore (colección `appointments`); las reglas exigen un usuario autenticado, así que primero hay que iniciar sesión.
+- La cita es el modelo `Appointment` (`id`, `dogName`, `breed`, `ownerName`, `phone`, `symptom`, `photoUrl`). El `id` es el turno: se asigna con una transacción sobre el contador `counters/appointments`.
 - Al guardar no se envía `photoUrl`: el repositorio consulta la imagen de la raza en la API y la guarda con la cita. Al editar solo se cambia la imagen si cambió la raza.
 - La función que va entre llaves en guardar, editar y eliminar se ejecuta cuando la operación termina; ahí se navega al Home.
-- Las pruebas de esta capa están en `app/src/androidTest` y se ejecutan en un dispositivo con internet.
+## Pruebas unitarias
+
+Están en `app/src/test/java/com/univalle/dogapp/viewmodel` (JUnit + Mockito, con los repositorios simulados) y cubren todos los métodos de `AuthViewModel` y `AppointmentViewModel`. Se ejecutan sin emulador:
+
+```bash
+./gradlew testDebugUnitTest
+```
 
 ## Navegación
 
@@ -52,7 +72,8 @@ Un solo `MainActivity` con el grafo `res/navigation/nav_graph.xml`:
 
 | Historia | Fragment |
 |---|---|
-| HU 1.0 Ventana Login | `LoginFragment` |
+| HU 0.1 Ventana Splash | `SplashFragment` |
+| HU 1.0 Ventana Login y Registro | `LoginFragment` |
 | HU 2.0 Home Administrador de Citas | `HomeFragment` |
 | HU 3.0 Ventana Nueva Cita | `AddAppointmentFragment` |
 | HU 4.0 Ventana Detalle de la Cita | `AppointmentDetailsFragment` |
@@ -60,7 +81,7 @@ Un solo `MainActivity` con el grafo `res/navigation/nav_graph.xml`:
 
 ## Librerías
 
-Navigation, Room (con KSP), corrutinas, ViewModel y LiveData, DataBinding, Retrofit con Gson, Glide, Biometric y Lottie.
+Firebase Authentication, Cloud Firestore, Dagger Hilt, Navigation, corrutinas, ViewModel y LiveData, DataBinding, Retrofit con Gson, Glide y Lottie. Pruebas: JUnit, Mockito, mockito-kotlin, kotlinx-coroutines-test y core-testing.
 
 ## Convención de commits
 

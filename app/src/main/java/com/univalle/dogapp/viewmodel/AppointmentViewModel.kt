@@ -6,10 +6,13 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.univalle.dogapp.model.Appointment
 import com.univalle.dogapp.repository.AppointmentRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class AppointmentViewModel @JvmOverloads constructor(
-    private val appointmentRepository: AppointmentRepository = AppointmentRepository()
+@HiltViewModel
+class AppointmentViewModel @Inject constructor(
+    private val appointmentRepository: AppointmentRepository
 ) : ViewModel() {
 
     // Lista de citas del Home

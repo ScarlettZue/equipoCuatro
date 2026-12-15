@@ -3,6 +3,8 @@ plugins {
     id("org.jetbrains.kotlin.android")
     id("com.google.devtools.ksp")
     id("com.google.gms.google-services")
+    id("kotlin-kapt")
+    id("com.google.dagger.hilt.android")
 }
 
 android {
@@ -41,6 +43,11 @@ android {
     }
 }
 
+// Recomendado por Hilt: kapt corrige los tipos que aún no existen al generar el código.
+kapt {
+    correctErrorTypes = true
+}
+
 dependencies {
     val navVersion = "2.3.5"
     val lifecycleVersion = "2.6.2"
@@ -73,6 +80,10 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-livedata-ktx:$lifecycleVersion")
     implementation("androidx.activity:activity-ktx:1.8.0")
     implementation("androidx.fragment:fragment-ktx:1.6.2")
+
+    // Dagger Hilt (inyección de dependencias)
+    implementation("com.google.dagger:hilt-android:2.48.1")
+    kapt("com.google.dagger:hilt-compiler:2.48.1")
 
     // Retrofit (consumo de la API de razas e imágenes)
     implementation("com.squareup.retrofit2:retrofit:$retrofitVersion")

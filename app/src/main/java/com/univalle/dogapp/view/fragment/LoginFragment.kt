@@ -17,8 +17,10 @@ import androidx.navigation.fragment.findNavController
 import com.univalle.dogapp.R
 import com.univalle.dogapp.databinding.FragmentLoginBinding
 import com.univalle.dogapp.viewmodel.AuthViewModel
+import dagger.hilt.android.AndroidEntryPoint
 
 /** HU 1.0 Ventana Login y Registro con Firebase Authentication (correo y contraseña). */
+@AndroidEntryPoint
 class LoginFragment : Fragment() {
 
     private var _binding: FragmentLoginBinding? = null

@@ -12,7 +12,9 @@ import com.univalle.dogapp.R
 import com.univalle.dogapp.databinding.FragmentHomeBinding
 import com.univalle.dogapp.view.adapter.AppointmentAdapter
 import com.univalle.dogapp.viewmodel.AppointmentViewModel
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class HomeFragment : Fragment() {
 
     private var _binding: FragmentHomeBinding? = null

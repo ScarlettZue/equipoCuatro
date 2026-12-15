@@ -41,6 +41,12 @@ android {
     buildFeatures {
         dataBinding = true
     }
+
+    // Las pruebas unitarias corren en la JVM: si algo llama a una clase de Android,
+    // devuelve un valor por defecto en vez de fallar.
+    testOptions {
+        unitTests.isReturnDefaultValues = true
+    }
 }
 
 // Recomendado por Hilt: kapt corrige los tipos que aún no existen al generar el código.
@@ -95,7 +101,12 @@ dependencies {
     // Lottie (animación del splash)
     implementation("com.airbnb.android:lottie:6.1.0")
 
+    // Pruebas unitarias de los ViewModels (JUnit + Mockito)
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.mockito:mockito-core:5.7.0")
+    testImplementation("org.mockito.kotlin:mockito-kotlin:5.1.0")
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.6.4")
+    testImplementation("androidx.arch.core:core-testing:2.2.0")
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
 }

@@ -81,10 +81,7 @@ dependencies {
     // Glide (carga de imágenes desde URL)
     implementation("com.github.bumptech.glide:glide:4.16.0")
 
-    // Biometric (login con huella)
-    implementation("androidx.biometric:biometric:1.1.0")
-
-    // Lottie (animación de la huella)
+    // Lottie (animación del splash)
     implementation("com.airbnb.android:lottie:6.1.0")
 
     testImplementation("junit:junit:4.13.2")

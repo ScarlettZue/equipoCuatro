@@ -17,4 +17,18 @@
         <item name="boxCornerRadiusBottomStart">12dp</item>
         <item name="boxCornerRadiusBottomEnd">12dp</item>
     </style>
+
+    <!-- Campos Email y Password del login (HU 1.0): hint blanco y, al enfocar, borde y hint blancos. -->
+    <style name="Widget.DogApp.TextInputLayout.Login" parent="Widget.DogApp.TextInputLayout">
+        <item name="boxStrokeColor">@color/login_box_stroke</item>
+        <item name="hintTextColor">@color/white</item>
+        <item name="android:textColorHint">@color/white</item>
+    </style>
+
+    <!-- Cursor y selección en blanco dentro de los campos del login. -->
+    <style name="ThemeOverlay.DogApp.LoginField" parent="">
+        <item name="colorPrimary">@color/white</item>
+        <item name="colorControlActivated">@color/white</item>
+        <item name="colorAccent">@color/white</item>
+    </style>
 </resources>

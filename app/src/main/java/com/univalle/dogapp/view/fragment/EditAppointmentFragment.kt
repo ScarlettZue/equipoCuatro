@@ -18,8 +18,10 @@ import com.univalle.dogapp.model.Appointment
 import com.univalle.dogapp.utils.Constants.ARG_APPOINTMENT
 import com.univalle.dogapp.utils.Constants.ARG_APPOINTMENT_ID
 import com.univalle.dogapp.viewmodel.AppointmentViewModel
+import dagger.hilt.android.AndroidEntryPoint
 
 /** HU 5.0 Ventana Editar Cita. */
+@AndroidEntryPoint
 class EditAppointmentFragment : Fragment() {
 
     private var _binding: FragmentEditAppointmentBinding? = null

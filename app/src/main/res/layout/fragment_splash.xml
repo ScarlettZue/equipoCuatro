@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/splash_background"
+        tools:context=".view.fragment.SplashFragment">
+
+        <!-- Ícono animado en el centro de la ventana (criterio 2).
+             Animación "Dog walking" de muhammet dikmen (LottieFiles, Lottie Simple License). -->
+        <com.airbnb.lottie.LottieAnimationView
+            android:id="@+id/lavDog"
+            android:layout_width="200dp"
+            android:layout_height="200dp"
+            android:contentDescription="@string/splash_icon_description"
+            app:lottie_autoPlay="true"
+            app:lottie_loop="true"
+            app:lottie_rawRes="@raw/splash_dog"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Título blanco debajo del ícono (criterio 3) -->
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/patua_one"
+            android:text="@string/splash_title"
+            android:textColor="@color/white"
+            android:textSize="48sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/lavDog" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

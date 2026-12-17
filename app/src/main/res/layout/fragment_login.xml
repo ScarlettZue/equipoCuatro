@@ -3,53 +3,147 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <!-- HU 1.0 Ventana Login y Registro (Firebase Authentication).
+         El ScrollView deja ver los campos y el botón cuando el teclado está abierto. -->
+    <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/dark_gray"
+        android:fillViewport="true"
         tools:context=".view.fragment.LoginFragment">
 
-        <ImageView
-            android:id="@+id/ivDog"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_marginTop="56dp"
-            android:contentDescription="@string/login_dog_description"
-            android:scaleType="fitEnd"
-            android:src="@drawable/dog_head"
-            app:layout_constraintDimensionRatio="1100:846"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintWidth_percent="0.82" />
-
-        <TextView
-            android:id="@+id/tvTitle"
-            android:layout_width="wrap_content"
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/patua_one"
-            android:text="@string/title_login"
-            android:textColor="@color/white"
-            android:textSize="52sp"
-            android:textStyle="bold"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/ivDog" />
+            android:paddingBottom="24dp">
 
-        <com.airbnb.lottie.LottieAnimationView
-            android:id="@+id/lavFingerprint"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:contentDescription="@string/login_fingerprint_description"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintDimensionRatio="1:1"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvTitle"
-            app:layout_constraintVertical_bias="0.55"
-            app:layout_constraintWidth_percent="0.38"
-            app:lottie_autoPlay="true"
-            app:lottie_loop="true"
-            app:lottie_rawRes="@raw/fingerprint" />
+            <!-- Criterios 1 a 3: fondo gris oscuro sin toolbar, cabeza del perro arriba a la
+                 derecha y título DogApp blanco en negrilla con la fuente patua_one. -->
+            <ImageView
+                android:id="@+id/ivDog"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginTop="40dp"
+                android:contentDescription="@string/login_dog_description"
+                android:scaleType="fitEnd"
+                android:src="@drawable/dog_head"
+                app:layout_constraintDimensionRatio="1100:846"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintWidth_percent="0.7" />
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+            <TextView
+                android:id="@+id/tvTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/patua_one"
+                android:text="@string/title_login"
+                android:textColor="@color/white"
+                android:textSize="52sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/ivDog" />
+
+            <!-- Criterio 4: Email con hint blanco, borde y hint blancos al enfocar,
+                 máximo 40 caracteres (incluye espacios). -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilEmail"
+                style="@style/Widget.DogApp.TextInputLayout.Login"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="32dp"
+                android:layout_marginTop="24dp"
+                android:layout_marginEnd="32dp"
+                android:hint="@string/hint_email"
+                android:theme="@style/ThemeOverlay.DogApp.LoginField"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvTitle">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:imeOptions="actionNext"
+                    android:inputType="textEmailAddress"
+                    android:maxLength="40"
+                    android:maxLines="1"
+                    android:textColor="@color/white" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Criterios 5 y 6: Password con hint blanco, borde y hint blancos al enfocar,
+                 solo números y máximo 6 dígitos. El ojo permite ver lo que se escribió. -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilPassword"
+                style="@style/Widget.DogApp.TextInputLayout.Login"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:hint="@string/hint_password"
+                android:theme="@style/ThemeOverlay.DogApp.LoginField"
+                app:endIconMode="password_toggle"
+                app:endIconTint="@color/white"
+                app:layout_constraintEnd_toEndOf="@id/tilEmail"
+                app:layout_constraintStart_toStartOf="@id/tilEmail"
+                app:layout_constraintTop_toBottomOf="@id/tilEmail">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:imeOptions="actionDone"
+                    android:inputType="numberPassword"
+                    android:maxLength="6"
+                    android:maxLines="1"
+                    android:textColor="@color/white" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Criterios 8 y 9: botón redondeado (#F05860). Inactivo mientras falte el Email o
+                 el Password; al habilitarse el texto queda blanco y en negrilla (desde el código). -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLogin"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_marginTop="32dp"
+                android:enabled="false"
+                android:text="@string/btn_login"
+                android:textAllCaps="false"
+                android:textColor="@color/btn_login_text"
+                android:textSize="16sp"
+                app:backgroundTint="@color/login_button"
+                app:cornerRadius="28dp"
+                app:layout_constraintEnd_toEndOf="@id/tilEmail"
+                app:layout_constraintStart_toStartOf="@id/tilEmail"
+                app:layout_constraintTop_toBottomOf="@id/tilPassword" />
+
+            <!-- Criterios 12 a 15: texto Regístrate cerca del botón Login. Inactivo mientras falte algún campo. -->
+            <TextView
+                android:id="@+id/tvRegister"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:enabled="false"
+                android:padding="12dp"
+                android:text="@string/btn_register"
+                android:textColor="@color/btn_login_text"
+                android:textSize="16sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/btnLogin" />
+
+            <!-- Indicador mientras Firebase responde el login o el registro. -->
+            <ProgressBar
+                android:id="@+id/progressBar"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginTop="8dp"
+                android:indeterminateTint="@color/login_button"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvRegister" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
 </layout>

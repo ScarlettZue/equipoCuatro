@@ -19,7 +19,7 @@
     <!-- Fondo azul oscuro de la ventana Splash (HU 0.1) -->
     <color name="splash_background">#1C2733</color>
     <!-- Botón Login de la HU 1.0 -->
-    <color name="orange">#FF9800</color>
+    <color name="login_button">#F05860</color>
     <!-- Contorno de los campos del login sin foco (sobre el fondo gris oscuro) -->
     <color name="login_outline">#9AA0A6</color>
     <!-- Texto de Login y Regístrate mientras están inactivos -->
